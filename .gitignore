@@ -1,0 +1,57 @@
+# =========================
+# ENVIRONMENTS
+# =========================
+venv/
+env/
+.venv/
+
+# =========================
+# PYTHON CACHE
+# =========================
+*.pyc
+*.pyo
+*.pyd
+__pycache__/
+*.egg-info/
+dist/
+build/
+
+# =========================
+# DOT ENV / SECRETS
+# =========================
+.env
+.env.*
+*.key
+*.pem
+
+# =========================
+# IDEs / EDITORS
+# =========================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# =========================
+# OS FILES
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# LOGS
+# =========================
+*.log
+
+# =========================
+# RUST
+# =========================
+target/
+# Cargo.lock  <-- Quitado para que Git rastree las versiones exactas de Rust si es una app
+
+# =========================
+# TEST / CACHE TOOLS
+# =========================
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
