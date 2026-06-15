@@ -1,54 +1,37 @@
-# Engineers Crew
+### 📄 Core Components & Script Responsibilities
 
-Welcome to the Engineers Crew project, powered by [crewAI](https://crewai.com). This template is designed to help you set up a multi-agent AI system with ease, leveraging the powerful and flexible framework provided by crewAI. Our goal is to enable your agents to collaborate effectively on complex tasks, maximizing their collective intelligence and capabilities.
+## 🚀 Root Configurations.
 
-## Installation
+pre-commit-config.yaml: Runs safety checks and enforces code quality formatting via Ruff and Black automatically before any commit is processed.
 
-Ensure you have Python >=3.10 <3.14 installed on your system. This project uses [UV](https://docs.astral.sh/uv/) for dependency management and package handling, offering a seamless setup and execution experience.
+pyproject.toml: The single source of truth for all dependencies (CrewAI, LangChain, etc.) and tool configurations.
 
-First, if you haven't already, install uv:
+## 🧠 Orchestration Layer (src/engineers/)
 
-```bash
-pip install uv
-```
+main.py: The definitive entry point of the application. It loads environmental variables, instantiates inputs (e.g., the target Python file/library path), and triggers the multi-agent crew execution loop.
 
-Next, navigate to your project directory and install the dependencies:
+crew.py: The brain of the CrewAI infrastructure. Uses decorators (@agent, @task, @crew) to bind definitions from the configuration files into active Python objects, assigning specific custom tools to relevant agents.
 
-(Optional) Lock the dependencies and install them by using the CLI command:
-```bash
-crewai install
-```
-### Customizing
+## 🤖 Custom Agents (src/engineers/agents/)
 
-**Add your `OPENAI_API_KEY` into the `.env` file**
+migrator.py: Contains specialized execution prompts and code logic for the migration agent. It translates high-level Python code patterns, typings, and data structures into modern, memory-safe idiomatic Rust.
 
-- Modify `src/engineers/config/agents.yaml` to define your agents
-- Modify `src/engineers/config/tasks.yaml` to define your tasks
-- Modify `src/engineers/crew.py` to add your own logic, tools and specific args
-- Modify `src/engineers/main.py` to add custom inputs for your agents and tasks
+reviewer.py: Critically analyzes generated Rust code against compilation paradigms. It checks for borrow checker rules, missing lifetime annotations, and unoptimized structures.
 
-## Running the Project
+tester.py: Coordinates validation by interpreting live compilation logs and feedback loops, ensuring that errors discovered during physical execution are channeled back appropriately.
 
-To kickstart your crew of AI agents and begin task execution, run this from the root folder of your project:
+## 🛠️ Agent Tools (src/engineers/tools/)
 
-```bash
-$ crewai run
-```
+code_parser.py: Parses the source Python code to map function signatures, dependencies, and docstrings so that agents receive a structured representation rather than raw unorganized text.
 
-This command initializes the engineers Crew, assembling the agents and assigning them tasks as defined in your configuration.
+rust_builder.py: Writes code blocks into a temporary file path inside an isolated workspace and runs cargo check / cargo build. If compilation fails, it extracts the standard error and injects it back to the agents for self-correction.
 
-This example, unmodified, will run the create a `report.md` file with the output of a research on LLMs in the root folder.
+test_runner.py: Automatically constructs a Rust unit test file, runs cargo test, and captures terminal diagnostics to guarantee functional equivalence between Python and Rust.
 
-## Understanding Your Crew
+## 🗃️ Declarative Data (src/engineers/config/ & knowledge/)
 
-The engineers Crew is composed of multiple AI agents, each with unique roles, goals, and tools. These agents collaborate on a series of tasks, defined in `config/tasks.yaml`, leveraging their collective skills to achieve complex objectives. The `config/agents.yaml` file outlines the capabilities and configurations of each agent in your crew.
+config/agents.yaml: Pure text configurations defining the persona, backstory, and core objective of each agent to keep prompt engineering entirely distinct from the execution code.
 
-## Support
+config/tasks.yaml: Maps out the chronological flow of tasks (e.g., parse_python_task $\\\rightarrow$ generate_rust_task $\\\rightarrow$ validate_compilation_task).
 
-For support, questions, or feedback regarding the Engineers Crew or crewAI.
-- Visit our [documentation](https://docs.crewai.com)
-- Reach out to us through our [GitHub repository](https://github.com/joaomdmoura/crewai)
-- [Join our Discord](https://discord.com/invite/X4JWnZnxPb)
-- [Chat with our docs](https://chatg.pt/DWjSBZn)
-
-Let's create wonders together with the power and simplicity of crewAI.
+knowledge/: A structured directory containing Markdown reference guides, migration patterns, and typical edge cases that the agents can tap into using Retrieval-Augmented Generation (RAG)."""
