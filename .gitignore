@@ -4,6 +4,7 @@
 venv/
 env/
 .venv/
+knowledge/user_preference.txt
 
 # =========================
 # PYTHON CACHE
