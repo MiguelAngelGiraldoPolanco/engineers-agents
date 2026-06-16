@@ -47,7 +47,6 @@ Thumbs.db
 # RUST
 # =========================
 target/
-# Cargo.lock  <-- Quitado para que Git rastree las versiones exactas de Rust si es una app
 
 # =========================
 # TEST / CACHE TOOLS
